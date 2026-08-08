@@ -32,7 +32,7 @@ class SessionController {
     });
 
     if (!existingUser) {
-      emailOrPasswordIncorrect();
+      return emailOrPasswordIncorrect();
     }
 
     const IsPasswordCorrect = await bcrypt.compare(
@@ -41,7 +41,7 @@ class SessionController {
     );
 
     if (!IsPasswordCorrect) {
-      emailOrPasswordIncorrect();
+      return emailOrPasswordIncorrect();
     }
 
     const token = jwt.sign(

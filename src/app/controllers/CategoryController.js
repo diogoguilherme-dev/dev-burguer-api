@@ -82,8 +82,6 @@ class CategoryController {
   async index(_request, response) {
     const categories = await await Category.findAll();
 
-    console.log(_request.userId);
-
     return response.status(200).json(categories);
   }
 }
